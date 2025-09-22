@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Weather Dashboard</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #e0f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        width: 800px;
+        max-width: 95%;
+    }
+
+    .card {
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+        margin-bottom: 10px;
+        color: #00796b;
+    }
+
+    .card p {
+        margin: 5px 0;
+        font-size: 1.4em;
+        color: #004d40;
+    }
+
+    .icon {
+        font-size: 50px;
+        margin-top: 10px;
+    }
+
+    /* Optional: different background for each card */
+    .location { background-color: #b2dfdb; }
+    .temperature { background-color: #ffcc80; }
+    .condition { background-color: #81d4fa; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="card location">
+        <h2>Location</h2>
+        <p>Kerala, India</p>
+        <div class="icon">📍</div>
+    </div>
+
+    <div class="card temperature">
+        <h2>Temperature</h2>
+        <p>32°C</p>
+        <div class="icon">🌡️</div>
+    </div>
+
+    <div class="card condition">
+        <h2>Condition</h2>
+        <p>Sunny</p>
+        <div class="icon">☀️</div>
+    </div>
+</div>
+
+</body>
+</html>
