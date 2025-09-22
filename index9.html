@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Map Info</title>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<style>
+    #map {
+        height: 500px;
+        width: 80%;
+        margin: auto;
+        border: 2px solid #ccc;
+        border-radius: 10px;
+    }
+    #infoBox {
+        margin-top: 20px;
+        padding: 15px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 400px;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: 50px;
+    }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Click on a City Marker to See Info</h2>
+
+<div id="map"></div>
+<div id="infoBox">Click a marker to see city information here.</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    // Initialize the map centered over India
+    var map = L.map('map').setView([20.5937, 78.9629], 5);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Info box
+    var infoBox = document.getElementById('infoBox');
+
+    // City markers with info
+    var cities = [
+        {name: 'Delhi', coords: [28.6139, 77.2090], info: 'Capital of India. Famous for India Gate, Red Fort, and Qutub Minar.'},
+        {name: 'Chennai', coords: [13.0827, 80.2707], info: 'Capital of Tamil Nadu. Famous for Marina Beach, Kapaleeshwarar Temple.'},
+        {name: 'Mumbai', coords: [19.0760, 72.8777], info: 'Capital of Maharashtra. Famous for Gateway of India, Marine Drive, Bollywood.'}
+    ];
+
+    cities.forEach(city => {
+        var marker = L.marker(city.coords).addTo(map);
+        marker.on('click', function() {
+            infoBox.innerHTML = `<strong>${city.name}</strong><br>${city.info}`;
+        });
+    });
+</script>
+
+</body>
+</html>

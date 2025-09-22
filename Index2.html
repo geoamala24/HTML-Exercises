@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Table of Coordinates</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+    h1 {
+      color: darkblue;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 70%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background-color: #333;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+      cursor: pointer;
+    }
+    .highlight {
+      background-color: #ffe066 !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>Styled Table of Coordinates</h1>
+  <p>Click a row to highlight it and see its details.</p>
+
+  <table id="coord-table">
+    <tr>
+      <th>City</th>
+      <th>Latitude</th>
+      <th>Longitude</th>
+    </tr>
+    <tr>
+      <td>Chennai</td>
+      <td>13.0827° N</td>
+      <td>80.2707° E</td>
+    </tr>
+    <tr>
+      <td>Delhi</td>
+      <td>28.7041° N</td>
+      <td>77.1025° E</td>
+    </tr>
+    <tr>
+      <td>Mumbai</td>
+      <td>19.0760° N</td>
+      <td>72.8777° E</td>
+    </tr>
+    <tr>
+      <td>Kolkata</td>
+      <td>22.5726° N</td>
+      <td>88.3639° E</td>
+    </tr>
+  </table>
+
+  <script>
+    let table = document.getElementById("coord-table");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {  // skip header
+      rows[i].onclick = function () {
+        // remove previous highlight
+        for (let j = 1; j < rows.length; j++) {
+          rows[j].classList.remove("highlight");
+        }
+        // add highlight to selected row
+        this.classList.add("highlight");
+
+        // extract values
+        let city = this.cells[0].innerText;
+        let lat = this.cells[1].innerText;
+        let lon = this.cells[2].innerText;
+
+        alert(`You selected ${city} – ${lat}, ${lon}`);
+      };
+    }
+  </script>
+</body>
+</html>

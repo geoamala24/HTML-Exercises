@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS App Navigation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+        }
+
+        .nav {
+            display: flex;
+            background: #00796b;
+            padding: 10px 20px;
+        }
+
+        .nav-item {
+            color: #fff;
+            margin-right: 20px;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #004d40;
+        }
+
+        .active {
+            background: #004d40;
+            font-weight: bold;
+        }
+
+        .page-content {
+            padding: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Menu -->
+<div class="nav">
+    <a href="#" class="nav-item" onclick="setActive(event, 'Dashboard')">Dashboard</a>
+    <a href="#" class="nav-item" onclick="setActive(event, 'Layers')">Layers</a>
+    <a href="#" class="nav-item" onclick="setActive(event, 'Maps')">Maps</a>
+    <a href="#" class="nav-item" onclick="setActive(event, 'Settings')">Settings</a>
+</div>
+
+<!-- Display Page -->
+<div class="page-content" id="pageContent">
+    You are on the Dashboard Page.
+</div>
+
+<script>
+    function setActive(event, pageName) {
+        event.preventDefault(); // prevent default link behavior
+
+        // Remove active class from all items
+        const items = document.querySelectorAll('.nav-item');
+        items.forEach(item => item.classList.remove('active'));
+
+        // Add active class to clicked item
+        event.target.classList.add('active');
+
+        // Update the page content
+        const pageContent = document.getElementById('pageContent');
+        pageContent.textContent = `You are on the ${pageName} Page.`;
+    }
+
+    // Set default active page on load
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('.nav-item').classList.add('active');
+    });
+</script>
+
+</body>
+</html>

@@ -1,113 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geospatial Data Input Form</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Report Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 30px;
+        }
 
-    .form-container {
-      background: #fff;
-      padding: 25px 30px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-      width: 350px;
-    }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
 
-    .form-container h2 {
-      margin-bottom: 20px;
-      color: #2c3e50;
-      text-align: center;
-    }
+        .report-item {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex: 1 1 100%; /* Default single-column */
+        }
 
-    .form-group {
-      margin-bottom: 15px;
-    }
+        /* Two-column layout */
+        .two-column .report-item {
+            flex: 1 1 calc(50% - 20px);
+        }
 
-    .form-group label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 6px;
-      color: #34495e;
-    }
+        button {
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #00796b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
 
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.3s;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: #3498db;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-      min-height: 80px;
-    }
-
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #fff;
-      background: #3498db;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .btn:hover {
-      background: #2980b9;
-    }
-  </style>
+        button:hover {
+            background: #004d40;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="form-container">
-    <h2>Geospatial Data Input</h2>
-    <form>
-      <div class="form-group">
-        <label for="place">Place Name</label>
-        <input type="text" id="place" name="place" placeholder="Enter place name" required>
-      </div>
+<h2>Responsive Report Layout</h2>
+<button onclick="switchLayout()">Switch Layout</button>
 
-      <div class="form-group">
-        <label for="latitude">Latitude</label>
-        <input type="text" id="latitude" name="latitude" placeholder="Enter latitude" required>
-      </div>
+<div class="container" id="reportContainer">
+    <div class="report-item">Report Section 1</div>
+    <div class="report-item">Report Section 2</div>
+    <div class="report-item">Report Section 3</div>
+    <div class="report-item">Report Section 4</div>
+</div>
 
-      <div class="form-group">
-        <label for="longitude">Longitude</label>
-        <input type="text" id="longitude" name="longitude" placeholder="Enter longitude" required>
-      </div>
-
-      <div class="form-group">
-        <label for="description">Description</label>
-        <textarea id="description" name="description" placeholder="Enter description"></textarea>
-      </div>
-
-      <button type="submit" class="btn">Submit</button>
-    </form>
-  </div>
+<script>
+    function switchLayout() {
+        const container = document.getElementById('reportContainer');
+        container.classList.toggle('two-column');
+    }
+</script>
 
 </body>
 </html>
