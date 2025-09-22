@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Profile Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      width: 320px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .card img {
+      width: 120px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .card h2 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .card p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .details {
+      display: none;
+      margin-top: 15px;
+      color: #444;
+      text-align: left;
+    }
+    .btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: teal;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background-color: darkcyan;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Flag_of_India.svg" alt="India Flag">
+    <h2>India</h2>
+    <p>Capital: New Delhi</p>
+    
+    <div id="extra-details" class="details">
+      <p><strong>Population:</strong> 1.4 billion</p>
+      <p><strong>Area:</strong> 3.287 million km²</p>
+      <p><strong>Official Languages:</strong> Hindi, English, +21 regional languages</p>
+    </div>
+
+    <button class="btn" onclick="toggleDetails()">Show Details</button>
+  </div>
+
+  <script>
+    function toggleDetails() {
+      let details = document.getElementById("extra-details");
+      let btn = document.querySelector(".btn");
+
+      if (details.style.display === "none" || details.style.display === "") {
+        details.style.display = "block";
+        btn.innerText = "Hide Details";
+      } else {
+        details.style.display = "none";
+        btn.innerText = "Show Details";
+      }
+    }
+  </script>
+
+</body>
+</html>

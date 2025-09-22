@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geospatial Data Input Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .form-container {
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        width: 350px;
+    }
+
+    .form-container h2 {
+        text-align: center;
+        color: #00796b;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"], input[type="number"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #00796b;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: #004d40;
+    }
+
+    .error {
+        color: red;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .success {
+        color: green;
+        margin-top: 10px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Geospatial Data Input</h2>
+    <form id="geoForm">
+        <div class="form-group">
+            <label for="placeName">Place Name:</label>
+            <input type="text" id="placeName" required>
+        </div>
+        <div class="form-group">
+            <label for="latitude">Latitude (-90 to 90):</label>
+            <input type="number" id="latitude" step="any" required>
+        </div>
+        <div class="form-group">
+            <label for="longitude">Longitude (-180 to 180):</label>
+            <input type="number" id="longitude" step="any" required>
+        </div>
+        <button type="submit">Submit</button>
+        <div id="message"></div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('geoForm').addEventListener('submit', function(e){
+        e.preventDefault(); // Prevent form from submitting
+
+        const place = document.getElementById('placeName').value.trim();
+        const lat = parseFloat(document.getElementById('latitude').value);
+        const lon = parseFloat(document.getElementById('longitude').value);
+        const messageDiv = document.getElementById('message');
+
+        // Validation
+        if(place === "") {
+            messageDiv.innerHTML = '<p class="error">Please enter a place name.</p>';
+            return;
+        }
+
+        if(isNaN(lat) || lat < -90 || lat > 90) {
+            messageDiv.innerHTML = '<p class="error">Latitude must be between -90 and 90.</p>';
+            return;
+        }
+
+        if(isNaN(lon) || lon < -180 || lon > 180) {
+            messageDiv.innerHTML = '<p class="error">Longitude must be between -180 and 180.</p>';
+            return;
+        }
+
+        // If all valid
+        messageDiv.innerHTML = `<p class="success">Data Submitted: ${place} (Lat: ${lat}, Lon: ${lon})</p>`;
+
+        // Optionally, clear form
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

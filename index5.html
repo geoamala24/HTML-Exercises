@@ -1,87 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mini Weather Dashboard</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #e0f7fa;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Weather Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
 
-    .dashboard {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        width: 800px;
-        max-width: 95%;
-    }
+        .dashboard {
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
 
-    .card {
-        background-color: #ffffff;
-        border-radius: 15px;
-        padding: 20px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
+        .dashboard h2 {
+            margin-bottom: 20px;
+            color: #00796b;
+        }
 
-    .card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 25px rgba(0,0,0,0.2);
-    }
+        input[type="text"], input[type="number"] {
+            width: 80%;
+            padding: 8px 10px;
+            margin: 5px 0 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
 
-    .card h2 {
-        margin-bottom: 10px;
-        color: #00796b;
-    }
+        button {
+            background: #00796b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
 
-    .card p {
-        margin: 5px 0;
-        font-size: 1.4em;
-        color: #004d40;
-    }
+        button:hover {
+            background: #004d40;
+        }
 
-    .icon {
-        font-size: 50px;
-        margin-top: 10px;
-    }
-
-    /* Optional: different background for each card */
-    .location { background-color: #b2dfdb; }
-    .temperature { background-color: #ffcc80; }
-    .condition { background-color: #81d4fa; }
-</style>
+        .weather-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #b2dfdb;
+            border-radius: 8px;
+        }
+    </style>
 </head>
 <body>
 
 <div class="dashboard">
-    <div class="card location">
-        <h2>Location</h2>
-        <p>Kerala, India</p>
-        <div class="icon">📍</div>
-    </div>
+    <h2>Mini Weather Dashboard</h2>
+    <input type="text" id="locationInput" placeholder="Enter Location">
+    <input type="number" id="tempInput" placeholder="Enter Temperature (°C)">
+    <br>
+    <button onclick="updateDashboard()">Update</button>
 
-    <div class="card temperature">
-        <h2>Temperature</h2>
-        <p>32°C</p>
-        <div class="icon">🌡️</div>
-    </div>
-
-    <div class="card condition">
-        <h2>Condition</h2>
-        <p>Sunny</p>
-        <div class="icon">☀️</div>
+    <div class="weather-info" id="weatherInfo">
+        <p><strong>Location:</strong> - </p>
+        <p><strong>Temperature:</strong> - °C</p>
     </div>
 </div>
+
+<script>
+    function updateDashboard() {
+        // Get values from input fields
+        const location = document.getElementById('locationInput').value;
+        const temperature = document.getElementById('tempInput').value;
+
+        // Validate inputs
+        if(location === "" || temperature === "") {
+            alert("Please enter both location and temperature.");
+            return;
+        }
+
+        // Update the dashboard
+        const weatherDiv = document.getElementById('weatherInfo');
+        weatherDiv.innerHTML = `
+            <p><strong>Location:</strong> ${location}</p>
+            <p><strong>Temperature:</strong> ${temperature} °C</p>
+        `;
+
+        // Clear input fields
+        document.getElementById('locationInput').value = '';
+        document.getElementById('tempInput').value = '';
+    }
+</script>
 
 </body>
 </html>
